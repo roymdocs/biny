@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bini Roy — Artist Portfolio &amp; Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #fffdf9;
+      --ink: #1d1b18;
+      --muted: #666057;
+      --accent: #7c3f2b;
+      --border: #e3dcd0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 0;
+    }
+    .wordmark {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--ink); text-decoration: none;
+    }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.92rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; line-height: 1.08; margin: 0 0 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 20px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .search {
+      padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); min-width: 240px; font-size: 0.9rem; color: var(--ink);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ece6dc; }
+    .card-body { padding: 12px 14px; }
+    .series-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .title { font-size: 0.95rem; font-weight: 500; margin-top: 2px; }
+    .order-pill {
+      display: inline-block; margin-top: 6px; font-size: 0.72rem; color: var(--muted);
+      background: var(--bg); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px;
+    }
+    .share-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .share-input {
+      flex: 1 1 240px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg); color: var(--ink); font-size: 0.84rem;
+    }
+    .btn-whatsapp {
+      background: #1f6e43; color: #fff; border: 0; border-radius: 8px;
+      padding: 10px 16px; cursor: pointer; font-size: 0.9rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .whatsapp-invite {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 32px 28px; text-align: center; max-width: 680px; margin: 0 auto;
+    }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .videos iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+    .bio-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; }
+    .contact-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 820px) {
+      .bio-layout, .contact-layout { grid-template-columns: 1fr; }
+    }
+    .portrait-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px;
+    }
+    .portrait-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; cursor: pointer;
+    }
+    .portrait-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ece6dc; display: block; }
+    .portrait-caption { padding: 8px 10px; font-size: 0.82rem; color: var(--ink); }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(18, 16, 14, 0.84);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .lightbox-panel {
+      background: var(--surface); color: var(--ink); max-width: 820px; width: 100%;
+      border-radius: 12px; overflow: hidden; padding: 20px; max-height: 90vh; overflow-y: auto;
+    }
+    .lightbox-panel img { width: 100%; max-height: 62vh; object-fit: contain; background: #141210; border-radius: 8px; }
+    .btn {
+      background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+      padding: 10px 16px; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-block;
+    }
+    .btn-ghost {
+      background: transparent; color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 0.88rem;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 14px; }
+    footer { padding: 36px 0; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useEffect } = React;
+
+    const DRIVE_THUMB = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+    const SITE_URL = "https://www.biniroy.com";
+
+    // Column J (J2:J) "Order of display" helper: blank/non-finite sorts last.
+    function parseOrder(value) {
+      if (value === null || value === undefined) return null;
+      const cleaned = String(value).trim();
+      if (!cleaned) return null;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function getShareUrl(workId) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("work", workId);
+        url.hash = `work-${workId}`;
+        return url.toString();
+      } catch (_) {
+        return `${SITE_URL}/?work=${encodeURIComponent(workId)}#work-${encodeURIComponent(workId)}`;
+      }
+    }
+
+    // Seed artworks keyed to spreadsheet Column I ("include in website") & Column J ("Order of display", J2:J).
+    const INITIAL_ARTWORKS = [
+      // Order = 999 (Biography section only, excluded from Gallery)
+      {
+        id: "1LqiifpZ8TrqezQMZJ4ycFplFKdbmkj8z",
+        key: "artisit-300x194.jpg.jpeg",
+        title: "Bini Roy in the Studio (artisit-300x194.jpg.jpeg)",
+        series: "Biography",
+        medium: "Archival Portrait",
+        year: "",
+        include: 1,
+        order: parseOrder("999"),
+      },
+      {
+        id: "1j4HOe_mMOOF9wC5TOstifDlFhLvBkHHF",
+        key: "IMG_0015-300x225.jpg",
+        title: "Artist Archive Portrait (IMG_0015-300x225.jpg)",
+        series: "Biography",
+        medium: "Archival Photograph",
+        year: "",
+        include: 1,
+        order: parseOrder("999"),
+      },
+
+      // Order = 1000 (Contact section only, e.g. J102 in spreadsheet)
+      {
+        id: "1wbjx4zz3V6YWS568mC23uAR14SBIRs0j",
+        key: "studio-contact-j102",
+        title: "Mannanthala Studio & Gallery View",
+        series: "Contact",
+        medium: "Studio Documentation",
+        year: "",
+        include: 1,
+        order: parseOrder("1000"),
+      },
+
+      // Gallery items (include = 1, order != 999 and != 1000)
+      { id: "1je47UaFXonv3OQfEEOJTCUkNFmLDvTdZ", title: "Three Widows (Lalit Kala Akademi Award 2003)", series: "Figuratives", medium: "Acrylic on canvas", year: "2003", include: 1, order: parseOrder("1") },
+      { id: "10Z3lNkRcHFjXsoOrYWE2lnzhGjr_BaJm", title: "Nishagandhi", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("2") },
+      { id: "1LmLUZkAegzzhLfRr8-KtifkBTVdeXpnT", title: "Blooming Lotus", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("3") },
+      { id: "1H668yLafJyqHy5zUBn0Aq7OS3CugWHTw", title: "Sanguine Expectations", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("4") },
+      { id: "1JH9hOK0jzmI9qa9MRQ7y6A1rqDG73gNA", title: "Mother", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("5") },
+      { id: "1ATxzk_FDvPv8SxPsErtkt-jVZEoqKJ33", title: "Apsara", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("6") },
+      { id: "13Hz5j4-m_k88DAdbUObnewBRgiZ7HvZY", title: "Study in Profile I", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1QfYde9E9zjqtFj9ghqAeXmkeTW45T8rl", title: "Study in Profile II", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1Xwwm_Xq6JnzeLUWYbBxCknwgJNa9YCzm", title: "Study in Profile III", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1EzsFWiYHWZz6Rd4mNqSlcY8mK171f7n3", title: "Study in Profile IV", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1wXBf7CkqXnjQNyhOh7SZajPFpqac5VD_", title: "Lady Portrait", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1UugQv6qrB06zPfzn9luuVijhhQdpEhYJ", title: "The Farmer", series: "Portraits", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1vTuH2-TXvtblLndqWl_NFyZGgP_VuHeV", title: "Nishagandhi Study II", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1IptvxJxgTSAsBjNUOWmYI6RizAQ9TAHY", title: "Night Bloom II", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1I-izI4sx9Ptakdgw2PdKTuRD6dt31H5v", title: "Night Bloom I", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1wBuBt76Z6CHdbFH_5EDEKXSW9UdhYBQ2", title: "Midnight Bloom I", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "17XQDMmaGYkGmUSQhKrlxvP1LZhV7a1V1", title: "Midnight Bloom II", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1lrHyWraU1JbFuVrXGAQ-YWuS5PeFn9j8", title: "Midnight Bloom III", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1SCMfxWgrpjaUPN9UBduaZiEqyh1jiC0r", title: "Midnight Bloom IV", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1rS1t058wuMZz619gRdCPy0JCzuzDnHP8", title: "Nocturne Petals I", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1FtjGptjIXiFXYo1NKJTrZBnPWuyAYRh4", title: "Nocturne Petals II", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "194pZJWjNjdvtPK08HQlFhFRtyHQExeFz", title: "Bloom Study 12", series: "Mythical Blooms", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1O-65antqwfFuyc1MnYrQ6fG-Cr_UQ8ED", title: "Floral in Movement", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1awyA1agRlN-9N_pWmV3hY2-0byGLttOx", title: "Single Pen Lotus", series: "Lotus Series", medium: "Ink on paper", year: "", include: 1, order: parseOrder("") },
+      { id: "1mDqMOs5E6U9X6sfDFYfodCXrTBzT9uHr", title: "Twin Lotus", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1v2agNmql7DLVc379uHOfXtD-C4PfOrS8", title: "Bloom in Green", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1pNqjAbTIshWPEtPkQ3diqy5tSm8vPQKK", title: "Lotus in Red and Gold", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1CUBU-0ptfpK6jYqKhVuxRSOzLKSJuNtB", title: "Emerald Lotus", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1ac8cvzLtXiv5dO1OkYXTmdhjD37R3YRm", title: "New Life", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "11EO-Apecrx0-9IWUwUU7u2nDJGOUaGp0", title: "Gold Lotus", series: "Lotus Series", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1Ut5HhBHWJXzJuvSYtvtVRO_bcsmB2j9s", title: "Nature I", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "15CjsB373e988gQ-Av7QojPx0QthPgOMa", title: "Nature II", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1z9yWPrl03_jemDhI80X2UDNnvkQwel-G", title: "Lotus Composition I", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1_bSPTCWpIl4x0ql0uBwnEJuMFrqjkEhI", title: "Lotus Composition II", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1SHaJ6ZEyEIYsnjv3BftTv0J8nY9rQOQb", title: "Boxed Emotions in Yellow", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1sHxz2FgL-R9qjiU1-myj0Hj06HZmq5hF", title: "Boxed Emotions in Violet", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1CK9fTKMK3Q83Ckry-mwReB9pYvdEa5Lm", title: "Boxed Emotions in Red", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1mlnLEsp6dIvZVurvKKgd5NGooiHTZS47", title: "Boxed Emotions in Gold", series: "Mixed Media", medium: "Mixed media", year: "", include: 1, order: parseOrder("") },
+      { id: "1AYJFtFo7EUezvsPBXem5LBgUEQdUYZSr", title: "Periodical Illustration IX", series: "Illustrations", medium: "Ink & wash", year: "", include: 1, order: parseOrder("") },
+      { id: "1cS5y_Bv0EtNwBXchUWvU8jgXEAWBtD8M", title: "Periodical Illustration VIII", series: "Illustrations", medium: "Ink & wash", year: "", include: 1, order: parseOrder("") },
+      { id: "1tE_LV7TtRy3H8AFosi1fqMJwoBU0WA4M", title: "Periodical Illustration XI", series: "Illustrations", medium: "Ink & wash", year: "", include: 1, order: parseOrder("") },
+      { id: "1zwPsnGXFfGRzzpGpOnVD3f4GOq4U1PYF", title: "Periodical Illustration VI", series: "Illustrations", medium: "Ink & wash", year: "", include: 1, order: parseOrder("") },
+      { id: "1VGCNTUl-lcptLxxDY2rysG0NmoqSzO7C", title: "Periodical Illustration X", series: "Illustrations", medium: "Ink & wash", year: "", include: 1, order: parseOrder("") },
+      { id: "1UmSjhT7W7QH_MGxHgCu4bNQj8gcjmWmO", title: "Periodical Illustration VII", series: "Illustrations", medium: "Ink & wash", year: "", include: 1, order: parseOrder("") },
+      { id: "1WtTCsCK7bIRaPqKWYhMhfs1a93bJXvva", title: "Figure Study", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1BE_YbbqZJKEaiXtHCoaYFgxqPcsDc7K7", title: "Siesta", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1DWVXLqCmJ2Dy3Ovy6JyxPEoLylU-XW7C", title: "Figurative Study I", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1VShFoVi9m2MXQV3kGc9kTEa-FGEP46my", title: "Figurative Study II", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1iqwqk2jcEBzjxiY_s2GVTD8pCQT5vUBh", title: "Figurative Study III", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1TzjBT-OL0UcRw_DMsJs37tg2xeLqWJLx", title: "Hope Flowers I", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "10VSK1pg1iwp19HEJbMFnCcWifXmYnaze", title: "Boy", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1-QM-YbkX1WLc7rYtdeP-VrruOKaamqwr", title: "Hope Flowers II", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "173kU3qaEBz3enTp6pGp_iMc9BWjBAsEm", title: "Narrative Canvas", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1TwXVjWpPOk2akGkjHI0HnMoV_e1ynfT6", title: "Out in the Garden", series: "Figuratives", medium: "Acrylic on canvas", year: "", include: 1, order: parseOrder("") },
+      { id: "1TgOsyPLKmnLAQ73G0rto15bn4Qwxsw7V", title: "Exhibition View I", series: "Exhibitions", medium: "Documentation", year: "", include: 1, order: parseOrder("") },
+      { id: "1exLMKiwOKWBo9Sj20NUWmFR-5YmwUAvx", title: "Exhibition View II", series: "Exhibitions", medium: "Documentation", year: "", include: 1, order: parseOrder("") },
+      { id: "1INVIUcCG4zMPI-Mc5KQPF-WfRQYGbDqU", title: "Exhibition View III", series: "Exhibitions", medium: "Documentation", year: "", include: 1, order: parseOrder("") },
+      { id: "1-A8TwRCcuujcPxl2bmPUfP7d36swHnIz", title: "Gallery Documentation I", series: "Exhibitions", medium: "Documentation", year: "", include: 1, order: parseOrder("") },
+    ];
+
+    const SERIES = [
+      "All",
+      "Figuratives",
+      "Lotus Series",
+      "Mythical Blooms",
+      "Portraits",
+      "Mixed Media",
+      "Illustrations",
+      "Exhibitions",
+    ];
+
+    function App() {
+      const [series, setSeries] = useState("All");
+      const [query, setQuery] = useState("");
+      const [selected, setSelected] = useState(null);
+      const [copiedContact, setCopiedContact] = useState("");
+      const [copiedShareLink, setCopiedShareLink] = useState(false);
+
+      // Gallery items: include === 1, order not 999 or 1000, sorted ascending with blank orders last.
+      const galleryItems = useMemo(() => {
+        const q = query.trim().toLowerCase();
+        return INITIAL_ARTWORKS
+          .filter((w) => w.include === 1 && w.order !== 999 && w.order !== 1000)
+          .filter((w) => {
+            const matchSeries = series === "All" || w.series === series;
+            const matchQuery =
+              !q ||
+              w.title.toLowerCase().includes(q) ||
+              w.series.toLowerCase().includes(q) ||
+              (w.medium || "").toLowerCase().includes(q);
+            return matchSeries && matchQuery;
+          })
+          .sort((a, b) => {
+            const ao = a.order;
+            const bo = b.order;
+            if (ao === null && bo === null) return 0;
+            if (ao === null) return 1;
+            if (bo === null) return -1;
+            return ao - bo;
+          });
+      }, [series, query]);
+
+      const totalGalleryEligible = useMemo(
+        () => INITIAL_ARTWORKS.filter((w) => w.include === 1 && w.order !== 999 && w.order !== 1000).length,
+        []
+      );
+
+      // Biography items: order === 999
+      const biographyItems = useMemo(
+        () => INITIAL_ARTWORKS.filter((w) => w.order === 999),
+        []
+      );
+
+      // Contact items: order === 1000 (e.g. J102 in spreadsheet)
+      const contactItems = useMemo(
+        () => INITIAL_ARTWORKS.filter((w) => w.order === 1000),
+        []
+      );
+
+      // Deep-link support for ?work=<id> or #work-<id>
+      useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const queryWork = params.get("work");
+        const hashMatch = window.location.hash.match(/^#work-(.+)$/);
+        const targetId = queryWork || (hashMatch ? decodeURIComponent(hashMatch[1]) : null);
+        if (!targetId) return;
+        const found = INITIAL_ARTWORKS.find((w) => w.id === targetId);
+        if (found) setSelected(found);
+      }, []);
+
+      // Keyboard navigation for Lightbox modal
+      useEffect(() => {
+        if (!selected) return;
+        const onKeyDown = (e) => {
+          if (e.key === "Escape") {
+            setSelected(null);
+            return;
+          }
+          if (galleryItems.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+            const idx = galleryItems.findIndex((w) => w.id === selected.id);
+            if (idx === -1) return;
+            const nextIdx =
+              e.key === "ArrowRight"
+                ? (idx + 1) % galleryItems.length
+                : (idx - 1 + galleryItems.length) % galleryItems.length;
+            setSelected(galleryItems[nextIdx]);
+            setCopiedShareLink(false);
+          }
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+      }, [selected, galleryItems]);
+
+      const copyText = async (value, onDone) => {
+        try {
+          await navigator.clipboard.writeText(value);
+          onDone();
+        } catch (_) {
+          onDone();
+        }
+      };
+
+      const whatsappInviteUrl = `https://wa.me/?text=${encodeURIComponent(
+        "Invite Someone to Visit Bini Roy's Gallery\nWebsite ink : www.biniroy.com\n" + SITE_URL
+      )}`;
+
+      return (
+        <>
+          <header>
+            <div className="container nav-inner">
+              <a className="wordmark" href="#top">Bini Roy</a>
+              <nav>
+                <a href="#gallery">Gallery</a>
+                <a href="#interviews">Interviews</a>
+                <a href="#about">Biography</a>
+                <a href="#contact">Contact</a>
+              </nav>
+            </div>
+          </header>
+
+          <main id="top" className="container">
+            <div className="hero">
+              <div className="series-tag">Kerala Lalit Kala Akademi Awardee (2003)</div>
+              <h1 className="serif">Figurative narratives, nocturnal blooms, and quiet luminous form.</h1>
+              <p style={{ maxWidth: 680, color: "var(--muted)" }}>
+                Selected works by Thiruvananthapuram-based painter Bini Roy—spanning acrylic figuratives,
+                Nishagandhi and lotus studies, mixed media, and early Malayalam periodical illustrations.
+              </p>
+            </div>
+
+            <section id="gallery">
+              <div className="filters">
+                {SERIES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={`chip ${series === s ? "active" : ""}`}
+                    onClick={() => setSeries(s)}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+
+              <div className="toolbar">
+                <input
+                  className="search"
+                  type="search"
+                  placeholder="Search title, series, or medium..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                  Showing {galleryItems.length} of {totalGalleryEligible} gallery works (ordered ascending; blanks last)
+                </span>
+              </div>
+
+              <div className="grid">
+                {galleryItems.map((work) => (
+                  <article
+                    key={`${work.id}-${work.title}`}
+                    className="card"
+                    onClick={() => {
+                      setCopiedShareLink(false);
+                      setSelected(work);
+                    }}
+                  >
+                    <img
+                      src={DRIVE_THUMB(work.id)}
+                      alt={work.title}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = `https://drive.google.com/uc?export=view&id=${work.id}`;
+                      }}
+                    />
+                    <div className="card-body">
+                      <div className="series-tag">{work.series}</div>
+                      <div className="title">{work.title}</div>
+                      <span className="order-pill">
+                        {work.order !== null ? `Order ${work.order}` : "Order: Unranked"}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="interviews">
+              <h2 className="serif" style={{ fontSize: "2.2rem", fontWeight: 400, marginTop: 0 }}>
+                Interviews &amp; Conversations
+              </h2>
+              <div className="videos">
+                <div>
+                  <iframe
+                    src="https://www.youtube.com/embed/LScaSrxV2u8"
+                    title="Surya TV Interview — Bini Roy"
+                    allowFullScreen
+                  />
+                  <p style={{ marginTop: 8, color: "var(--muted)" }}>Surya TV Interview</p>
+                </div>
+                <div>
+                  <iframe
+                    src="https://www.youtube.com/embed/Pq_OzUz37TE"
+                    title="Asianet News Interview — Bini Roy"
+                    allowFullScreen
+                  />
+                  <p style={{ marginTop: 8, color: "var(--muted)" }}>Asianet News Interview</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="about">
+              <div className="bio-layout">
+                <div>
+                  <h2 className="serif" style={{ fontSize: "2.2rem", fontWeight: 400, marginTop: 0 }}>
+                    Biography
+                  </h2>
+                  <p style={{ maxWidth: 760 }}>
+                    Bini Roy holds a Bachelor of Fine Arts (BFA) in Painting from the College of Fine Arts,
+                    Thiruvananthapuram, and received the 2003 Kerala Lalit Kala Akademi Award for her acrylic
+                    on canvas <em>Three Widows</em>. Her exhibitions across India and abroad bring together
+                    surreal-leaning figuratives, lotus and Nishagandhi studies, mixed media, and storytelling
+                    illustrations.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="series-tag" style={{ marginBottom: 8 }}>
+                    Archival Portraits (Order 999)
+                  </div>
+                  <div className="portrait-grid">
+                    {biographyItems.map((item) => (
+                      <article
+                        key={`${item.id}-${item.title}`}
+                        className="portrait-card"
+                        onClick={() => {
+                          setCopiedShareLink(false);
+                          setSelected(item);
+                        }}
+                      >
+                        <img
+                          src={DRIVE_THUMB(item.id)}
+                          alt={item.title}
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.src = `https://drive.google.com/uc?export=view&id=${item.id}`;
+                          }}
+                        />
+                        <div className="portrait-caption">{item.title}</div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="contact">
+              <div className="contact-layout">
+                <div>
+                  <h2 className="serif" style={{ fontSize: "2.2rem", fontWeight: 400, marginTop: 0 }}>
+                    Studio &amp; Inquiries
+                  </h2>
+                  <p>
+                    MERA 75 B, TC 13/1399, GV Lane, Mannanthala, Thiruvananthapuram, Kerala 695 015, India
+                    <br />
+                    Email: <a href="mailto:bini.roy@gmail.com">bini.roy@gmail.com</a> · Mobile: +91 99102 68188
+                  </p>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => copyText("bini.roy@gmail.com", () => setCopiedContact("Email copied"))}
+                    >
+                      Copy Email
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => copyText("+91 99102 68188", () => setCopiedContact("Phone copied"))}
+                    >
+                      Copy Mobile
+                    </button>
+                    {copiedContact && (
+                      <span style={{ color: "var(--accent)", fontSize: "0.86rem", alignSelf: "center" }}>
+                        {copiedContact}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="series-tag" style={{ marginBottom: 8 }}>
+                    Studio Feature (Order 1000 · J102)
+                  </div>
+                  {contactItems.length > 0 && (
+                    <div className="portrait-grid">
+                      {contactItems.map((item) => (
+                        <article
+                          key={`${item.id}-${item.title}`}
+                          className="portrait-card"
+                          onClick={() => {
+                            setCopiedShareLink(false);
+                            setSelected(item);
+                          }}
+                        >
+                          <img
+                            src={DRIVE_THUMB(item.id)}
+                            alt={item.title}
+                            loading="lazy"
+                            onError={(e) => {
+                              e.currentTarget.src = `https://drive.google.com/uc?export=view&id=${item.id}`;
+                            }}
+                          />
+                          <div className="portrait-caption">{item.title}</div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            <section id="whatsapp-invite" style={{ borderBottom: 0 }}>
+              <div className="whatsapp-invite">
+                <div className="series-tag">Share on WhatsApp</div>
+                <h2 className="serif" style={{ fontSize: "2.2rem", fontWeight: 400, margin: "6px 0 10px" }}>
+                  Invite Someone to Visit Bini Roy&apos;s Gallery
+                </h2>
+                <p style={{ margin: "0 0 20px", color: "var(--muted)" }}>
+                  Website ink : <a href={SITE_URL} target="_blank" rel="noreferrer">www.biniroy.com</a>
+                </p>
+                <a
+                  className="btn-whatsapp"
+                  href={whatsappInviteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Share via WhatsApp
+                </a>
+              </div>
+            </section>
+          </main>
+
+          <footer>
+            <div className="container">© {new Date().getFullYear()} Bini Roy. Hosted on GitHub Pages.</div>
+          </footer>
+
+          {selected && (
+            <div className="lightbox" onClick={() => setSelected(null)}>
+              <div className="lightbox-panel" onClick={(e) => e.stopPropagation()}>
+                <img src={DRIVE_THUMB(selected.id)} alt={selected.title} />
+                <div className="row">
+                  <div>
+                    <div className="series-tag">
+                      {selected.series}
+                      {selected.order !== null ? ` · Order ${selected.order}` : ""}
+                    </div>
+                    <div className="serif" style={{ fontSize: "1.6rem" }}>{selected.title}</div>
+                  </div>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <a
+                      className="btn"
+                      href={`mailto:bini.roy@gmail.com?subject=${encodeURIComponent("Inquiry: " + selected.title)}`}
+                    >
+                      Inquire
+                    </a>
+                    <button type="button" className="btn-ghost" onClick={() => setSelected(null)}>
+                      Close
+                    </button>
+                  </div>
+                </div>
+
+                <div className="share-row">
+                  <input
+                    className="share-input"
+                    type="text"
+                    readOnly
+                    value={getShareUrl(selected.id)}
+                    aria-label="Shareable painting link"
+                  />
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => copyText(getShareUrl(selected.id), () => setCopiedShareLink(true))}
+                  >
+                    {copiedShareLink ? "Link Copied" : "Copy Link"}
+                  </button>
+                  <a
+                    className="btn-whatsapp"
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      `${selected.title} — Bini Roy Gallery\n${getShareUrl(selected.id)}`
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Share on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
