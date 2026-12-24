@@ -77,10 +77,6 @@
     .card-body { padding: 12px 14px; }
     .series-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
     .title { font-size: 0.95rem; font-weight: 500; margin-top: 2px; }
-    .order-pill {
-      display: inline-block; margin-top: 6px; font-size: 0.72rem; color: var(--muted);
-      background: var(--bg); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px;
-    }
     .share-row {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px;
       padding-top: 14px; border-top: 1px solid var(--border);
@@ -165,7 +161,7 @@
       }
     }
 
-    // Seed artworks keyed to spreadsheet Column I ("include in website") & Column J ("Order of display", J2:J).
+    // Artwork records follow spreadsheet Column I (website inclusion) and Column J (display order). These values are used only for filtering/sorting and are never displayed publicly.
     const INITIAL_ARTWORKS = [
       // Order = 999 (Biography section only, excluded from Gallery)
       {
@@ -191,7 +187,7 @@
 
       // Order = 1000 (Contact section only, e.g. J102 in spreadsheet)
       {
-        id: "1wbjx4zz3V6YWS568mC23uAR14SBIRs0j",
+        id: "1ayZdSeh0BqnvaPtkNG5s_B5ngBanyqHa",
         key: "studio-contact-j102",
         title: "Mannanthala Studio & Gallery View",
         series: "Contact",
@@ -280,7 +276,7 @@
       const [copiedContact, setCopiedContact] = useState("");
       const [copiedShareLink, setCopiedShareLink] = useState(false);
 
-      // Gallery items: include === 1, order not 999 or 1000, sorted ascending with blank orders last.
+      // Gallery items: Column I = 1; Column J = 999/1000 are reserved for Biography/Contact; remaining items sort by Column J, blanks last.
       const galleryItems = useMemo(() => {
         const q = query.trim().toLowerCase();
         return INITIAL_ARTWORKS
@@ -309,13 +305,13 @@
         []
       );
 
-      // Biography items: order === 999
+      // Biography items: Column J === 999 (internal routing value only)
       const biographyItems = useMemo(
         () => INITIAL_ARTWORKS.filter((w) => w.order === 999),
         []
       );
 
-      // Contact items: order === 1000 (e.g. J102 in spreadsheet)
+      // Contact items: Column J === 1000 (internal routing value only)
       const contactItems = useMemo(
         () => INITIAL_ARTWORKS.filter((w) => w.order === 1000),
         []
@@ -415,7 +411,7 @@
                   onChange={(e) => setQuery(e.target.value)}
                 />
                 <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
-                  Showing {galleryItems.length} of {totalGalleryEligible} gallery works (ordered ascending; blanks last)
+                  Showing {galleryItems.length} of {totalGalleryEligible} gallery works
                 </span>
               </div>
 
@@ -440,9 +436,6 @@
                     <div className="card-body">
                       <div className="series-tag">{work.series}</div>
                       <div className="title">{work.title}</div>
-                      <span className="order-pill">
-                        {work.order !== null ? `Order ${work.order}` : "Order: Unranked"}
-                      </span>
                     </div>
                   </article>
                 ))}
@@ -490,7 +483,7 @@
 
                 <div>
                   <div className="series-tag" style={{ marginBottom: 8 }}>
-                    Archival Portraits (Order 999)
+                    Selected archival portraits
                   </div>
                   <div className="portrait-grid">
                     {biographyItems.map((item) => (
@@ -554,7 +547,7 @@
 
                 <div>
                   <div className="series-tag" style={{ marginBottom: 8 }}>
-                    Studio Feature (Order 1000 · J102)
+                    Studio
                   </div>
                   {contactItems.length > 0 && (
                     <div className="portrait-grid">
@@ -615,10 +608,7 @@
                 <img src={DRIVE_THUMB(selected.id)} alt={selected.title} />
                 <div className="row">
                   <div>
-                    <div className="series-tag">
-                      {selected.series}
-                      {selected.order !== null ? ` · Order ${selected.order}` : ""}
-                    </div>
+                    <div className="series-tag">{selected.series}</div>
                     <div className="serif" style={{ fontSize: "1.6rem" }}>{selected.title}</div>
                   </div>
                   <div style={{ display: "flex", gap: 8 }}>
