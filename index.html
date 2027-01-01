@@ -6,14 +6,16 @@
   <title>Bini Roy — Artist Portfolio & Gallery</title>
   <meta name="description" content="Selected works by painter Bini Roy—spanning acrylic figuratives, Nishagandhi and lotus studies, mixed media, portraits, and early Malayalam periodical illustrations." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.biniroy.com/" />
+  <meta property="og:url" content="https://biniroy.com/" />
   <meta property="og:title" content="Bini Roy — Artist Portfolio & Gallery" />
   <meta property="og:description" content="Selected works by painter Bini Roy—spanning acrylic figuratives, Nishagandhi and lotus studies, mixed media, portraits, and early Malayalam periodical illustrations." />
-  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1je47UaFXonv3OQfEEOJTCUkNFmLDvTdZ&sz=w1200" />
+  <meta property="og:image" content="https://biniroy.com/wa.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bini Roy — Artist Portfolio & Gallery" />
   <meta name="twitter:description" content="Selected works by painter Bini Roy—spanning acrylic figuratives, Nishagandhi and lotus studies, mixed media, portraits, and early Malayalam periodical illustrations." />
-  <meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1je47UaFXonv3OQfEEOJTCUkNFmLDvTdZ&sz=w1200" />
+  <meta name="twitter:image" content="https://biniroy.com/wa.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -275,6 +277,9 @@
 
     const DRIVE_THUMB = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
     const SITE_URL = "https://www.biniroy.com";
+    const SITE_TITLE = "Bini Roy — Artist Portfolio & Gallery";
+    const SITE_DESCRIPTION =
+      "Selected works by painter Bini Roy—spanning acrylic figuratives, Nishagandhi and lotus studies, mixed media, portraits, and early Malayalam periodical illustrations.";
 
     // Source Google Sheet tab: "selected" (gid=1425321277)
     const SHEET_CSV_URL =
@@ -305,7 +310,7 @@
 
       { id: "1lrHyWraU1JbFuVrXGAQ-YWuS5PeFn9j8", title: "Midnight Bloom III", series: "Mythical Blooms", include: 1, order: 2 },
       { id: "1rS1t058wuMZz619gRdCPy0JCzuzDnHP8", title: "Nocturne Petals I", series: "Mythical Blooms", include: 1, order: 2 },
-      { id: "1FtjGptjIXiFXYo1NKJTrZBnPWuyAYRh4", title: "Nocturne Petals II", series: "Mythical Blooms", include: 1, order: 2 },
+      { id: "1FtjGptjIXiFXYo1NKJTrZBnPWuyAYRh4", title: "Nocturne Petals II", series: 1, order: 2 },
       { id: "10VSK1pg1iwp19HEJbMFnCcWifXmYnaze", title: "Boy", series: "Figuratives", include: 1, order: 2 },
       { id: "173kU3qaEBz3enTp6pGp_iMc9BWjBAsEm", title: "Narrative Canvas", series: "Figuratives", include: 1, order: 2 },
 
@@ -515,7 +520,7 @@
       };
 
       const siteInviteText = encodeURIComponent(
-        `Visit Bini Roy's online art gallery and portfolio: ${SITE_URL}`
+        `${SITE_TITLE}\n${SITE_DESCRIPTION}\n\n${SITE_URL}`
       );
 
       return (
@@ -536,10 +541,7 @@
             <div className="hero">
               <div className="eyebrow">Kerala Lalit Kala Akademi Awardee (2003)</div>
               <h1 className="serif">Figurative narratives, nocturnal blooms, and quiet luminous form.</h1>
-              <p>
-                Selected works by painter Bini Roy—spanning acrylic figuratives, Nishagandhi and lotus studies,
-                mixed media, portraits, and early Malayalam periodical illustrations.
-              </p>
+              <p>{SITE_DESCRIPTION}</p>
             </div>
 
             <section id="gallery">
@@ -817,7 +819,9 @@
                   </button>
                   <a
                     className="btn-wa"
-                    href={`https://wa.me/?text=${encodeURIComponent(selected.title + " by Bini Roy — " + getShareUrl(selected.id))}`}
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      `${selected.title} — ${SITE_TITLE}\n${SITE_DESCRIPTION}\n\n${getShareUrl(selected.id)}`
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
